@@ -1,0 +1,187 @@
+VOCABULARIO · app para practicar las palabras de tu lista (versión 2)
+====================================================================
+
+Dirección de la app (cuando actives Pages, paso 1):
+   https://marcbasquensduran.github.io/Repaso-palabras/
+
+Repositorio:
+   https://github.com/MarcBasquensDuran/Repaso-palabras
+
+
+QUÉ HAY EN ESTA CARPETA
+
+  index.html              La pantalla de la app.
+  app.js                  Toda la lógica (repaso, ejercicios, listas).
+  nube.js                 Sincronización con Google Drive.
+  agenda.js               Aviso diario en Google Calendar.
+  config.js               TUYO. Tu identificador de Google (ya puesto).
+                          No lo sustituyas nunca al actualizar.
+  palabras-iniciales.js   Tus 535 palabras con sus fichas revisadas con
+                          el DLE (24.ª edición). Solo se usan la primera
+                          vez que abres la app en un aparato.
+  sw.js                   Permite usarla sin conexión. Lleva un número
+                          de VERSIÓN que hay que subir al actualizar.
+  manifest.webmanifest    Hace que el móvil la reconozca como app.
+  icono-*.png             Los iconos.
+
+  NO hay ningún dato de tu progreso aquí dentro: vive en el móvil y en
+  tu Drive. Por eso el repositorio puede ser público.
+
+
+====================================================================
+NOVEDADES DE LA VERSIÓN 2
+====================================================================
+
+  · Fichas revisadas una a una con el DLE: 207 corregidas o matizadas,
+    etimología en casi todas, «No confundir con» y sinónimos.
+  · 🔊 Escuchar la palabra · 🎤 dictarla al apuntarla.
+  · «Ya la domino»: la saca del repaso (se puede devolver).
+  · «Mis frases»: copiar todas tus frases para que te las corrija.
+  · Aviso diario en tu Google Calendar a la hora que elijas.
+  · Atajo «Apuntar palabra» manteniendo pulsado el icono.
+  · Compartir una palabra a la app desde cualquier otra (Android).
+  · «🖼️ Ver imagen» en plantas, aves, animales, arte, arquitectura…
+
+
+====================================================================
+PUESTA EN MARCHA (una sola vez)
+====================================================================
+
+Los archivos YA están subidos al repositorio. Solo te falta esto.
+Hazlo desde el ordenador (o el móvil en modo «sitio de escritorio»).
+
+PASO 1 · Activar GitHub Pages
+  1. Entra en https://github.com/MarcBasquensDuran/Repaso-palabras
+  2. Pulsa la pestaña «Settings» (la del engranaje, arriba a la derecha
+     de las pestañas; en el móvil quizá tengas que deslizar).
+  3. En el menú de la izquierda, en el bloque «Code and automation»,
+     pulsa «Pages».
+  4. En «Build and deployment» > «Source» deja
+     «Deploy from a branch».
+  5. Justo debajo, en «Branch»: abre el desplegable que pone «None»,
+     elige «main»; en el segundo desplegable deja «/ (root)».
+     Pulsa «Save».
+  6. Espera 1 o 2 minutos y recarga esa página. Arriba saldrá:
+        Your site is live at
+        https://marcbasquensduran.github.io/Repaso-palabras/
+     Ojo: la R de «Repaso» va en mayúscula, como el repositorio.
+
+PASO 2 · Instalarla en el móvil
+  1. Abre esa dirección en el móvil con Chrome.
+  2. Menú de los tres puntos (arriba a la derecha) > «Añadir a pantalla
+     de inicio» o «Instalar aplicación» > «Instalar».
+  3. Ábrela desde el icono nuevo «Vocabulario». A partir de aquí
+     funciona también sin conexión.
+
+PASO 3 · Conectar con Drive (recomendado)
+  1. En la app, pestaña «Ajustes» > «Conectar con Drive».
+  2. Elige tu cuenta de Google y acepta el permiso. La app solo puede
+     ver los archivos que ella misma crea: nunca el resto de tu Drive.
+  3. Se creará en tu Drive una carpeta «Vocabulario» con tus datos y,
+     cada día que sincronices, una copia con fecha (se guardan 15).
+  4. La app sincroniza sola al terminar cada repaso y al importar
+     fichas. También puedes pulsar la nube de arriba a la derecha.
+     El puntito de la nube indica:
+        verde = conectada · gris = sin conectar · rojo = hubo un error
+
+  No hace falta tocar Google Cloud para esto: la app usa el mismo
+  identificador que tu Consola de inversión y las dos viven en
+  marcbasquensduran.github.io.
+
+  Si Google dijera «origen no autorizado» u «origin mismatch»:
+  console.cloud.google.com > «APIs y servicios» > «Credenciales» >
+  tu ID de cliente OAuth > comprueba que en «Orígenes autorizados de
+  JavaScript» aparece  https://marcbasquensduran.github.io
+  (sin barra al final y sin /Repaso-palabras).
+
+PASO 4 · Aviso diario en Google Calendar (opcional)
+  Primero, una sola vez, activa la API de Calendar en tu proyecto:
+  1. En el ordenador, entra en https://console.cloud.google.com
+  2. Arriba a la izquierda, junto al logo, comprueba que está elegido
+     el MISMO proyecto que usas para la Consola de inversión (si no,
+     pulsa el nombre y elígelo).
+  3. Menú ☰ > «APIs y servicios» > «Biblioteca».
+  4. En el buscador escribe  Google Calendar API  y pulsa el
+     resultado del mismo nombre.
+  5. Pulsa el botón azul «Habilitar». (Si pone «Gestionar», ya estaba
+     activada: no hagas nada más.)
+  6. Si tu pantalla de consentimiento está en modo «Prueba», no hay que
+     añadir nada: tu cuenta ya figura como usuario de prueba.
+  Luego, en la app:
+  7. Ajustes > «Aviso diario» > marca «Avisarme cada día para repasar»
+     y elige la hora.
+  8. Google te pedirá un permiso nuevo para Calendar: acéptalo y, si
+     sale una casilla del calendario sin marcar, márcala. La app solo
+     toca el calendario que crea, «Vocabulario», nunca los tuyos.
+  9. Debajo saldrá «✅ Aviso puesto a las …». En Google Calendar verás un
+     evento diario «📖 Repaso de vocabulario» que te avisa a esa hora.
+  Si sale un error, la app te explica qué falta; tras arreglarlo, pulsa
+  «Volver a intentarlo». Para quitarlo, desmarca la casilla (borra el
+  evento).
+
+
+====================================================================
+CÓMO SE USA
+====================================================================
+
+  HOY        Pulsa «Empezar repaso». Cada día te salen las palabras que
+             tocan según tu memoria y unas cuantas nuevas (se cambia en
+             Ajustes). Las del «?» de tu lista están marcadas como
+             difíciles y vuelven más a menudo.
+
+  Al repasar, sé sincero con los tres botones:
+     No la sabía → vuelve en esta misma sesión y mañana.
+     Me costó    → vuelve pronto.
+     La sabía    → cada vez tarda más en volver.
+  Si una ya la tienes clarísima, pulsa «Ya la domino».
+
+  PALABRAS   Busca, filtra y abre cualquier palabra. Con el botón «+»
+             apuntas una nueva (basta con la palabra; 🎤 para dictarla).
+             Funciona sin conexión. También: mantén pulsado el icono de
+             la app > «Apuntar palabra», o, leyendo en otra app,
+             selecciona la palabra > Compartir > Vocabulario.
+
+  PEDIRME LAS FICHAS DE LAS NUEVAS
+     1. Pulsa «Copiar pendientes» (sale en Hoy y en Palabras cuando hay
+        palabras sin ficha).
+     2. Pégalo en un chat conmigo.
+     3. Te devuelvo un archivo. Descárgalo en el móvil y, en la app:
+        Ajustes > «Importar fichas» > «Elegir archivo».
+        (O copia su contenido y usa «Pegar texto».)
+     Al importar no se tocan tus notas, tus frases ni tu progreso.
+
+  QUE TE CORRIJA TUS FRASES
+     Palabras > filtro «✍️ Con frase mía» > «Copiar mis frases para revisar»
+     y pégalo en un chat conmigo.
+
+
+====================================================================
+SI YA TENÍAS LA VERSIÓN 1 EN EL MÓVIL
+====================================================================
+
+  Las fichas revisadas solo entran solas en un aparato nuevo. En uno que
+  ya la usaba, impórtalas una vez:
+  1. Descarga en el móvil  vocabulario-fichas-revisadas-2026-12-10.json
+  2. App > Ajustes > «Importar fichas» > «Elegir archivo» > ese archivo.
+  3. Sale «Importadas: 535 fichas completadas». Tus notas, frases y
+     progreso siguen igual; las que cambian de forma (berquelio →
+     berkelio, bertsolari → versolari, babí → babi…) se actualizan sin
+     duplicarse.
+
+
+====================================================================
+CÓMO ACTUALIZAR CUANDO TE PASE UNA VERSIÓN NUEVA
+====================================================================
+
+  1. En GitHub, dentro del repositorio: «Add file» > «Upload files».
+  2. Arrastra los archivos nuevos (GitHub sustituye los que se llamen
+     igual). NUNCA subas un config.js distinto del tuyo.
+  3. Abre sw.js en GitHub (clic sobre él > el lápiz para editar) y sube
+     el número de la línea VERSION, por ejemplo:
+        const VERSION = 'v2';   ->   const VERSION = 'v3';
+     Pulsa «Commit changes».
+  4. Abre la app en el móvil: saldrá abajo «Hay una versión nueva» con
+     un botón «Actualizar».
+  (O pídemelo y lo publico yo directamente en el repositorio.)
+
+  Tus palabras y tu progreso no se pierden al actualizar.
